@@ -79,7 +79,7 @@ export function fetchIssues(
   label?: string
 ): GHIssue[] {
   try {
-    const jqFilter = `.[] | {number, title, labels: [.labels[].name], state, created_at, body}`;
+    const jqFilter = `.[] | select(.pull_request == null) | {number, title, labels: [.labels[].name], state, created_at, body}`;
     const params = new URLSearchParams({
       state: "open",
       per_page: String(Math.min(limit, 100)),
